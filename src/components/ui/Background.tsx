@@ -36,7 +36,7 @@ export default function Background() {
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
       {/* Subtle gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#FDFBFF] via-[#FFF8FC] to-[#F3EEFF]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#47206e] via-[#f8a3d3] to-[#F3EEFF]" />
 
       {/* Floating petals — only render after mount to avoid hydration mismatch */}
       {mounted &&
@@ -83,9 +83,9 @@ export default function Background() {
         ))}
 
       {/* Ambient glowing orbs */}
-      <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-[#CDB4FF] rounded-full blur-3xl opacity-10 animate-float-slow" />
-      <div className="absolute bottom-1/3 right-1/4 w-48 h-48 bg-[#FFD6E7] rounded-full blur-3xl opacity-10 animate-float" />
-      <div className="absolute top-2/3 left-2/3 w-40 h-40 bg-[#BEE7FF] rounded-full blur-3xl opacity-10 animate-float-slow" />
+      <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-[#382957] rounded-full blur-3xl opacity-10 animate-float-slow" />
+      <div className="absolute bottom-1/3 right-1/4 w-48 h-48 bg-[#ff9ec7] rounded-full blur-3xl opacity-10 animate-float" />
+      <div className="absolute top-2/3 left-2/3 w-40 h-40 bg-[#a2cde5] rounded-full blur-3xl opacity-10 animate-float-slow" />
     </div>
   );
 }

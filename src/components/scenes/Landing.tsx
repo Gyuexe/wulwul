@@ -58,9 +58,16 @@ export default function Landing({ onComplete }: LandingProps) {
             transition={{ duration: 0.8 }}
           >
             {/* Envelope */}
-            <motion.div
-              className="interactive relative cursor-pointer"
+            <motion.button
+              type="button"
+              className="interactive relative cursor-pointer border-0 bg-transparent p-0 appearance-none z-10 pointer-events-auto"
               onClick={handleEnvelopeClick}
+              onKeyDown={(event) => {
+                if ((event.key === "Enter" || event.key === " ") && !isOpen) {
+                  event.preventDefault();
+                  handleEnvelopeClick();
+                }
+              }}
               whileHover={!isOpen ? { scale: 1.03, y: -4 } : {}}
               whileTap={!isOpen ? { scale: 0.98 } : {}}
               animate={
@@ -79,103 +86,87 @@ export default function Landing({ onComplete }: LandingProps) {
                     }
                   : {}
               }
+              aria-label="Buka amplop"
             >
               <div className="relative w-64 sm:w-72 h-44 sm:h-48">
-                {/* Shadow */}
-                <div className="absolute -bottom-2 left-2 w-full h-full rounded-2xl bg-[#B89BFF]/20 blur-sm" />
+                {/* Soft shadow */}
+                <div className="absolute -bottom-3 left-3 w-full h-full rounded-[1.75rem] bg-[#8B7355]/15 blur-[10px]" />
 
                 {/* Envelope body */}
                 <motion.div
-                  className="absolute inset-0 bg-[#FFF8FC] rounded-2xl shadow-story"
+                  className="absolute inset-0 rounded-[1.75rem] border border-[#D8C6A5]/70 bg-[linear-gradient(135deg,#FFF9EE_0%,#F5E8D1_100%)] shadow-[4px_4px_0_#C8A97A]"
                   animate={isOpen ? { scaleY: 0.3, y: 20 } : {}}
                   transition={{ duration: 0.5, ease: [0.43, 0.13, 0.23, 0.96] }}
                 >
-                  {/* Envelope decoration lines */}
-                  <div className="absolute top-0 left-4 right-4 h-1 bg-[#CDB4FF]/30 rounded-full" />
-                  <div className="absolute bottom-0 left-4 right-4 h-1 bg-[#CDB4FF]/30 rounded-full" />
+                  <div className="absolute inset-x-4 top-4 h-px bg-[#D8C6A5]/70" />
+                  <div className="absolute inset-x-4 bottom-4 h-px bg-[#D8C6A5]/70" />
+                  <div className="absolute inset-y-4 left-4 w-px bg-[#D8C6A5]/60" />
+                  <div className="absolute inset-y-4 right-4 w-px bg-[#D8C6A5]/60" />
                 </motion.div>
 
                 {/* Envelope flap */}
                 <motion.div
-                  className="absolute top-0 left-0 right-0 h-3/5 bg-[#FDFBFF] rounded-t-2xl shadow-story origin-top overflow-hidden"
+                  className="absolute top-0 left-0 right-0 h-3/5 rounded-t-[1.75rem] origin-top overflow-hidden border-x border-t border-[#D8C6A5]/70 bg-[linear-gradient(180deg,#FFFDF8_0%,#EEDFCF_100%)]"
                   style={{
-                    clipPath: "polygon(0 0, 50% 65%, 100% 0)",
+                    clipPath: "polygon(0 0, 50% 70%, 100% 0)",
                   }}
-                  animate={
-                    isOpen
-                      ? { rotateX: 180, opacity: 0.3 }
-                      : {}
-                  }
+                  animate={isOpen ? { rotateX: 180, opacity: 0.3 } : {}}
                   transition={{ duration: 0.6, ease: [0.43, 0.13, 0.23, 0.96] }}
                 >
-                  {/* Decorative triangles */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-16 h-16 border-2 border-[#CDB4FF]/20 rounded-full" />
-                  </div>
+                  <div className="absolute inset-0 opacity-40" style={{ backgroundImage: "linear-gradient(135deg, transparent 0%, rgba(200,169,122,0.18) 100%)" }} />
                 </motion.div>
 
                 {/* Wax seal */}
                 <motion.div
-                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 z-10"
+                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 z-10"
                   animate={isOpen ? { scale: 0, opacity: 0 } : {}}
                   transition={{ duration: 0.3 }}
                 >
-                  <div className="w-full h-full bg-[#CDB4FF] rounded-full shadow-story flex items-center justify-center">
-                    <span className="text-white text-xs font-bold">♥</span>
+                  <div className="w-full h-full rounded-full border border-[#B78C5A]/20 bg-[linear-gradient(135deg,#C8A97A_0%,#A8794A_100%)] shadow-[0_4px_10px_rgba(167,121,74,0.2)] flex items-center justify-center">
+                    <span className="text-white text-[11px] font-bold tracking-[0.2em]">✿</span>
                   </div>
                 </motion.div>
 
-                {/* Letter peeking out */}
+                {/* Letter inside the envelope */}
                 <motion.div
-                  className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[85%] h-24 bg-white rounded-lg shadow-story-pink"
-                  initial={{ y: 20, opacity: 0.5 }}
-                  animate={
-                    isOpen
-                      ? { y: -120, opacity: 1, scale: 1.05 }
-                      : { y: 10, opacity: 0.7 }
-                  }
-                  transition={{ duration: 0.8, delay: isOpen ? 0.2 : 0, ease: [0.43, 0.13, 0.23, 0.96] }}
+                  className="absolute inset-x-6 bottom-6 rounded-[1.25rem] border border-[#D8C6A5]/70 bg-[#FFFDF8] shadow-[2px_2px_0_#E5D0B5] overflow-hidden"
+                  initial={{ opacity: 0, y: 24, scale: 0.96 }}
+                  animate={isOpen ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 24, scale: 0.96 }}
+                  transition={{ duration: 0.45, delay: isOpen ? 0.2 : 0, ease: [0.43, 0.13, 0.23, 0.96] }}
                 >
-                  <div className="p-4">
-                    <div className="w-3/4 h-1 bg-[#CDB4FF]/30 rounded-full mb-2" />
-                    <div className="w-1/2 h-1 bg-[#CDB4FF]/20 rounded-full mb-2" />
-                    <div className="w-2/3 h-1 bg-[#CDB4FF]/20 rounded-full" />
+                  <div className="p-4 sm:p-5">
+                    {showText ? (
+                      <TypingText
+                        text="Before we begin..."
+                        speed={70}
+                        className="text-base sm:text-lg font-heading italic text-[#4B4453]"
+                        onComplete={handleTypingComplete}
+                      />
+                    ) : (
+                      <div className="space-y-2">
+                        <div className="w-3/4 h-1 bg-[#D8C6A5]/70 rounded-full" />
+                        <div className="w-1/2 h-1 bg-[#E4D1B6]/80 rounded-full" />
+                        <div className="w-2/3 h-1 bg-[#E4D1B6]/80 rounded-full" />
+                      </div>
+                    )}
                   </div>
                 </motion.div>
               </div>
-            </motion.div>
+            </motion.button>
 
             {/* "Open the letter." text */}
             {!isOpen && (
               <motion.p
-                className="mt-8 text-[#6B607A] text-sm tracking-wider font-body"
+                className="mt-8 text-[#7A6652] text-sm tracking-[0.25em] font-body"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.5, duration: 0.6 }}
               >
-                ✦ Open the letter ✦
+                Open the letter
               </motion.p>
             )}
 
-            {/* Typing text after opening */}
-            <AnimatePresence>
-              {showText && (
-                <motion.div
-                  className="mt-8 p-6 bg-white/80 backdrop-blur-sm rounded-2xl shadow-story max-w-xs"
-                  initial={{ opacity: 0, y: 20, scale: 0.95 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  transition={{ duration: 0.5, ease: [0.43, 0.13, 0.23, 0.96] }}
-                >
-                  <TypingText
-                    text="Before we begin..."
-                    speed={70}
-                    className="text-xl font-heading italic text-[#4B4453]"
-                    onComplete={handleTypingComplete}
-                  />
-                </motion.div>
-              )}
-            </AnimatePresence>
+
           </motion.div>
         )}
       </AnimatePresence>
